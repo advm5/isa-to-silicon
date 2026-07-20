@@ -1,0 +1,21 @@
+Matrix Multiplication Output:
+2 2 2 2 
+2 2 2 2 
+2 2 2 2 
+2 2 2 2 
+D$ Bytes Read:            556700
+D$ Bytes Written:         219775
+D$ Read Accesses:         81803
+D$ Write Accesses:        28288
+D$ Read Misses:           275
+D$ Write Misses:          1728
+D$ Writebacks:            1623
+D$ Miss Rate:             1.819%
+I$ Bytes Read:            841817682221550
+I$ Bytes Written:         0
+I$ Read Accesses:         391974
+I$ Write Accesses:        0
+I$ Read Misses:           467
+I$ Write Misses:          0
+I$ Writebacks:            0
+I$ Miss Rate:             0.119%
