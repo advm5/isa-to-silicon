@@ -1,4 +1,4 @@
-\# Scalar RISC-V Assembly Analysis
+# Scalar RISC-V Assembly Analysis
 
 
 
@@ -8,7 +8,7 @@ using `riscv64-unknown-elf-gcc` and simulated on Spike (v1.1.1-dev).
 
 
 
-\## Key Finding
+## Key Finding
 
 O2 reduces inner-loop memory operations from 9 to 3 per iteration via strength
 
@@ -18,7 +18,7 @@ residency despite a modest difference in total dynamic instruction count.
 
 
 
-\## Contents
+## Contents
 
 \- `matmul.c` — source
 
