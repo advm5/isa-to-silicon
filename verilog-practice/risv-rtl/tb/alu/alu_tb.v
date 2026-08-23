@@ -29,10 +29,12 @@ task test_alu;
 
             #10;
 
-            if (result === expected)
+            assert (result === expected)
                 $display("PASS");
-            else
+            else begin
                 $display("FAIL");
+                $error();
+            end
 
     end
 endtask
@@ -99,6 +101,106 @@ initial begin
         32'd2,
         `ALU_SRA,
         32'hFFC03FC0
+    );
+
+    // Edge Cases
+
+    test_alu(
+        32'hFFFFFFFF,
+        32'h00000001,
+        `ALU_ADD,
+        32'h00000000
+    );
+
+    test_alu(
+        32'h7FFFFFFF,
+        32'h00000001,
+        `ALU_ADD,
+        32'h80000000
+    );
+
+    test_alu(
+        32'h00000000,
+        32'h00000001,
+        `ALU_SUB,
+        32'hFFFFFFFF
+    );
+
+    test_alu(
+        32'h80000000,
+        32'h00000001,
+        `ALU_SUB,
+        32'h7FFFFFFF
+    );
+
+    test_alu(
+        32'hAAAAAAAA,
+        32'h55555555,
+        `ALU_AND,
+        32'h00000000
+    );
+
+    test_alu(
+        32'hAAAAAAAA,
+        32'h55555555,
+        `ALU_OR,
+        32'hFFFFFFFF
+    );
+
+    test_alu(
+        32'hAAAAAAAA,
+        32'h55555555,
+        `ALU_XOR,
+        32'hFFFFFFFF
+    );
+
+    test_alu(
+        32'h12345678,
+        32'd0,
+        `ALU_SLL,
+        32'h12345678
+    );
+
+    test_alu(
+        32'h00000001,
+        32'd31,
+        `ALU_SLL,
+        32'h80000000
+    );
+
+    test_alu(
+        32'h00000001,
+        32'd32,
+        `ALU_SLL,
+        32'h00000001
+    );
+
+    test_alu(
+        32'h80000000,
+        32'd1,
+        `ALU_SRA,
+        32'hC0000000
+    );
+
+    test_alu(
+        32'hFFFFFFFF,
+        32'd4,
+        `ALU_SRA,
+        32'hFFFFFFFF
+    );
+
+    test_alu(
+        32'hFFFFFFFF,
+        32'h00000001,
+        `ALU_SLT,
+        32'h00000001
+    );
+
+    test_alu(
+        32'hFFFFFFFF,
+        32'h00000001,
+        `ALU_SLTU,
+        32'h00000000
     );
 
     $finish;
