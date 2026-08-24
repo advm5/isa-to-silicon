@@ -4,7 +4,7 @@ module alu_tb;
 
     reg [31:0] a;
     reg [31:0] b;
-    reg [3:0]  alu_cntrl;
+    reg [3:0] alu_cntrl;
     wire [31:0] result;
 
     alu uut (
