@@ -120,6 +120,7 @@ initial begin
             $display("FAIL: write_en = 1 | x7 = %h",
                     uut.regfile_unit.registers[7]);
 
+        #1;
 
         rs1 = 5'd5;
         rs2 = 5'd6;
@@ -127,8 +128,10 @@ initial begin
         alu_cntrl = `ALU_ADD;
         write_en = 0;
         uut.regfile_unit.registers[7] = 32'd10;
+     //   $display("A TIME=%0t x7=%d", $time, uut.regfile_unit.registers[7]);
 
         @(posedge clk);
+     //   $display("B TIME=%0t x7=%d", $time, uut.regfile_unit.registers[7]);
 
         #2;
 
@@ -136,12 +139,20 @@ initial begin
         
         #2;
 
+      /*  $display("C TIME=%0t write_en=%b x7=%d alu_result=%d",
+         $time,
+         write_en,
+         uut.regfile_unit.registers[7],
+         alu_result); */
+
         if (uut.regfile_unit.registers[7] !== 32'd30)
             $display("PASS");
         else
             $display("FAIL: register changed before clock edge");
 
         @(posedge clk);
+
+        #1;
 
         if (uut.regfile_unit.registers[7] === 32'd30)
             $display("PASS");

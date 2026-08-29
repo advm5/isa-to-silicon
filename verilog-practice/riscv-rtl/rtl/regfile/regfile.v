@@ -15,6 +15,8 @@ module regfile(
     assign read_data2 = (rs2 == 5'b0)? 32'b0 : registers[rs2];
 
     always@(posedge clk) begin
+       /* $display("REGFILE: TIME=%0t write_en=%b rd=%d write_data=%d",
+            $time, write_en, rd, write_data); */
         if(write_en && rd != 5'b0)
             registers[rd] <= write_data;
     end
