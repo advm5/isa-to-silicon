@@ -28,6 +28,31 @@ module imm_gen(
                 };
             end
 
+            `I: begin
+                immediate = {
+                    {20{instruction[31]}},
+                    instruction[31:20]
+                };
+            end
+
+            `U: begin
+                immediate = {
+                    instruction[31:12],
+                    12'b0
+                };
+            end
+
+            `J: begin
+                immediate = {
+                    {11{instruction[31]}},
+                    instruction[31],
+                    instruction[19:12],
+                    instruction[20],
+                    instruction[30:21],
+                    1'b0
+                };
+            end
+
             default: immediate = 32'b0;
 
         endcase

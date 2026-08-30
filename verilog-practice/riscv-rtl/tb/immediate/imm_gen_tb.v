@@ -110,6 +110,127 @@ module imm_gen_tb;
             32'hFFFFFFFF
         );
 
+        // I-type immediate extraction tests
+
+        test_imm(
+            32'hFE000000,
+            `I,
+            32'hFFFFFFE0
+        );
+
+        test_imm(
+            32'h00000000,
+            `I,
+            32'h00000000
+        );
+
+        test_imm(
+            32'hF0F0F0F0,
+            `I,
+            32'hFFFFFF0F
+        );
+
+        test_imm(
+            32'h0F0F0F0F,
+            `I,
+            32'h000000F0
+        );
+
+        test_imm(
+            32'h00100000,
+            `I,
+            32'h00000001
+        );
+
+        test_imm(
+            32'hFFF00000,
+            `I,
+            32'hFFFFFFFF
+        );
+
+        test_imm(
+            32'h7FF00000,
+            `I,
+            32'h000007FF
+        );
+
+        test_imm(
+            32'h80000000,
+            `I,
+            32'hFFFFF800
+        );
+
+        // U-type immediate extraction tests
+
+        test_imm(
+            32'h12345000,
+            `U,
+            32'h12345000
+        );
+
+        test_imm(
+            32'hFFFFF000,
+            `U,
+            32'hFFFFF000
+        );
+
+        test_imm(
+            32'h00000FFF,
+            `U,
+            32'h00000000
+        );
+
+        test_imm(
+            32'h00FF00FF,
+            `U,
+            32'h00FF0000
+        );
+
+        test_imm(
+            32'hFF00FF00,
+            `U,
+            32'hFF00F000
+        );
+
+        // J-type immediate extraction tests
+
+        test_imm(
+            32'h00000000,
+            `J,
+            32'h00000000
+        );
+
+        test_imm(
+            32'h80000000,
+            `J,
+            32'hFFF00000
+        );
+
+        test_imm(
+            32'h000FF000,
+            `J,
+            32'h000FF000
+        );
+
+        test_imm(
+            32'h00100000,
+            `J,
+            32'h00000800
+        );
+
+        test_imm(
+            32'h7E000000,
+            `J,
+            32'h000007E0
+        );
+
+        test_imm(
+            32'h80FFF000,
+            `J,
+            32'hFFFFF80E
+        );
+
+
         $finish;
 
     end
