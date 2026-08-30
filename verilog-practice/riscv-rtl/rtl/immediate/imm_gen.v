@@ -1,4 +1,4 @@
-`include "imm_defs.vh"
+`include "instr_defs.vh"
 
 // Generates sign-extended immediates for supported instruction formats
 

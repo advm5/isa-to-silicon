@@ -1,4 +1,4 @@
-`include "imm_defs.vh"
+`include "instr_defs.vh"
 
 module imm_gen_tb;
     reg [31:0] instruction;

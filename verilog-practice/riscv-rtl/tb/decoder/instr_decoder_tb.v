@@ -1,0 +1,160 @@
+`include "instr_defs.vh"
+
+module instr_decoder_tb;
+
+    reg [31:0] instruction;
+
+    wire [4:0] rd, rs1, rs2;
+    wire [6:0] opcode;
+    wire [2:0] funct3;
+    wire [6:0] funct7;
+    wire [2:0] inst_type;
+
+    reg failed;
+
+    instr_decoder uut(
+        .instruction(instruction),
+        .rd(rd),
+        .rs1(rs1),
+        .rs2(rs2),
+        .opcode(opcode),
+        .funct3(funct3),
+        .funct7(funct7),
+        .inst_type(inst_type)
+    );
+
+    task test_instr_decoder;
+
+        input [31:0] test_instruction;
+
+        input [4:0] expected_rd, expected_rs1, expected_rs2;
+        input [6:0] expected_opcode;
+        input [2:0] expected_funct3;
+        input [6:0] expected_funct7;
+        input [2:0] expected_inst_type;
+
+        begin
+            
+            instruction = test_instruction;
+
+            #1;
+
+            if(rd !== expected_rd) begin
+                $display("FAIL: Expected rd %d | Decoded rd %d", 
+                    expected_rd, rd);
+                failed = 1;
+            end
+
+            if(rs1 !== expected_rs1) begin
+                $display("FAIL: Expected rs1 %d | Decoded rs1 %d", 
+                    expected_rs1, rs1);
+                failed = 1;
+            end
+
+            if(rs2 !== expected_rs2) begin
+                $display("FAIL: Expected rs2 %d | Decoded rs2 %d", 
+                    expected_rs2, rs2);
+                failed = 1;
+            end
+
+            if(opcode !== expected_opcode) begin
+                $display("FAIL: Expected opcode %d | Decoded opcode %d", 
+                    expected_opcode, opcode);
+                failed = 1;
+            end
+
+            if(funct3 !== expected_funct3) begin
+                $display("FAIL: Expected funct3 %d | Decoded funct3 %d", 
+                    expected_funct3, funct3);
+                failed = 1;
+            end
+
+            if(funct7 !== expected_funct7) begin
+                $display("FAIL: Expected funct7 %d | Decoded funct7 %d", 
+                    expected_funct7, funct7);
+                failed = 1;
+            end
+
+            if(inst_type !== expected_inst_type) begin
+                $display("FAIL: Expected inst_type %d | Decoded inst_type %d", 
+                    expected_inst_type, inst_type);
+                failed = 1;
+            end
+
+            #1;
+
+            if(!failed)
+                $display("PASS");
+
+        end
+    endtask
+
+    initial begin
+        $dumpfile("instr_decoder.vcd");
+        $dumpvars(0, instr_decoder_tb);
+
+        failed = 0;
+
+        test_instr_decoder(
+            32'b1010101_01010_00101_110_10100_0110011,
+            5'd20, 5'd5, 5'd10,
+            `OP_R, 3'b110, 7'b1010101, `R
+        );
+
+        test_instr_decoder(
+            32'b0101010_10101_01010_101_10101_0110011,
+            5'b10101, 5'b01010, 5'b10101,
+            `OP_R, 3'b101, 7'b0101010, `R
+        );
+
+        test_instr_decoder(
+            32'b1111001_00110_10001_011_01110_0010011,
+            5'b01110, 5'b10001, 5'b00110,
+            `OP_I, 3'b011, 7'b1111001, `I
+        );
+
+        test_instr_decoder(
+            32'b0011010_11001_01101_010_10011_0000011,
+            5'b10011, 5'b01101, 5'b11001,
+            `OP_LOAD, 3'b010, 7'b0011010, `I
+        );
+
+        test_instr_decoder(
+            32'b1010110_00111_11000_001_10110_0100011,
+            5'b10110, 5'b11000, 5'b00111,
+            `OP_STORE, 3'b001, 7'b1010110, `S
+        );
+
+        test_instr_decoder(
+            32'b1100101_10010_01101_110_01001_1100011,
+            5'b01001, 5'b01101, 5'b10010,
+            `OP_BRANCH, 3'b110, 7'b1100101, `B
+        );
+
+        test_instr_decoder(
+            32'b1011100_10101_01010_011_11100_0110111,
+            5'b11100, 5'b01010, 5'b10101,
+            `OP_LUI, 3'b011, 7'b1011100, `U
+        );
+
+        test_instr_decoder(
+            32'b0110011_10001_00110_100_01010_0010111,
+            5'b01010, 5'b00110, 5'b10001,
+            `OP_AUIPC, 3'b100, 7'b0110011, `U
+        );
+
+        test_instr_decoder(
+            32'b1001100_01110_10101_001_11011_1101111,
+            5'b11011, 5'b10101, 5'b01110,
+            `OP_JAL, 3'b001, 7'b1001100, `J
+        );
+
+        test_instr_decoder(
+            32'b0100111_11000_10011_010_00101_1100111,
+            5'b00101, 5'b10011, 5'b11000,
+            `OP_JALR, 3'b010, 7'b0100111, `I
+        );
+
+        $finish;
+    end
+endmodule
