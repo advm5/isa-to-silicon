@@ -5,6 +5,7 @@
 `define B 3'b011
 `define U 3'b100
 `define J 3'b101
+`define F 3'b110
 
 // RV32I opcodes
 `define OP_R      7'b0110011
@@ -16,6 +17,8 @@
 `define OP_AUIPC  7'b0010111
 `define OP_JAL    7'b1101111
 `define OP_JALR   7'b1100111
+`define OP_FENCE 7'b0001111
+`define OP_SYSTEM 7'b1110011
 
 // Instruction Ids
 `define INST_ADD 6'b000000
@@ -39,5 +42,34 @@
 `define INST_SRLI 6'b010001
 `define INST_SRAI 6'b010010
 
+`define INST_LB 6'b010011
+`define INST_LH 6'b010100
+`define INST_LW 6'b010101
+`define INST_LBU 6'b010110
+`define INST_LHU 6'b010111
+
+`define INST_SB 6'b011000
+`define INST_SH 6'b011001
+`define INST_SW 6'b011010
+
+`define INST_BEQ 6'b011011
+`define INST_BNE 6'b011100
+`define INST_BLT 6'b011101
+`define INST_BGE 6'b011110
+`define INST_BLTU 6'b011111
+`define INST_BGEU 6'b100000
+
+`define INST_LUI 6'b100001
+
+`define INST_AUIPC 6'b100010
+
+`define INST_JAL 6'b100011
+
+`define INST_JALR 6'b100100
+
+`define INST_FENCE 6'b100101
+
+`define INST_ECALL 6'b100110
+`define INST_EBREAK 6'b100111
 
 `define INST_INVALID 6'b111111

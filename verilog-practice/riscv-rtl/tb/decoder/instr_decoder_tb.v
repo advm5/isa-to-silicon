@@ -8,6 +8,9 @@ module instr_decoder_tb;
     wire [6:0] opcode;
     wire [2:0] funct3;
     wire [6:0] funct7;
+    // wire [3:0] fm;
+    // wire [3:0] pred;
+    // wire [3:0] succ;
     wire [2:0] inst_type;
     wire [5:0] inst_id;
 
@@ -21,6 +24,9 @@ module instr_decoder_tb;
         .opcode(opcode),
         .funct3(funct3),
         .funct7(funct7),
+        // .fm(fm),
+        // .pred(pred),
+        // .succ(succ),
         .inst_type(inst_type),
         .inst_id(inst_id)
     );
@@ -33,6 +39,9 @@ module instr_decoder_tb;
         input [6:0] expected_opcode;
         input [2:0] expected_funct3;
         input [6:0] expected_funct7;
+        // input [3:0] expected_fm;
+        // input [3:0] expected_pred;
+        // input [3:0] expected_succ;
         input [2:0] expected_inst_type;
 
         begin
@@ -85,6 +94,17 @@ module instr_decoder_tb;
 
             #1;
 
+            // if(opcode == `OP_FENCE)
+            //     if(fm != expected_fm)
+            //         $display("Expected fm %b | Decoded fm %b",
+            //             fm, expected_fm);
+            //     if(pred != expected_pred)
+            //         $display("Expected pred %b | Decoded pred %b",
+            //             pred, expected_pred);
+            //     if(succ != expected_succ)
+            //         $display("Expected succ %b | Decoded succ %b",
+            //             succ, expected_succ);
+
             if(!failed)
                 $display("PASS");
 
@@ -103,7 +123,7 @@ module instr_decoder_tb;
             #1;
 
             if(inst_id !== expected_inst_id) begin
-                $display("FAIL: instruction=%h | funct7=%b | funct3=%b | Expected inst_id %d | Decoded inst_id %d",
+                $display("FAIL: instruction=%h | funct7=%b | funct3=%b | Expected inst_id %b | Decoded inst_id %b",
                     test_instruction, test_instruction[31:25], test_instruction[14:12],
                     expected_inst_id, inst_id);
 
@@ -310,7 +330,216 @@ module instr_decoder_tb;
             `INST_INVALID
         );
 
+        // OP_LOAD-type Instructions
 
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b000, 5'd10, `OP_LOAD},
+            `INST_LB
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b001, 5'd10, `OP_LOAD},
+            `INST_LH
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b010, 5'd10, `OP_LOAD},
+            `INST_LW
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b100, 5'd10, `OP_LOAD},
+            `INST_LBU
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b101, 5'd10, `OP_LOAD},
+            `INST_LHU
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b011, 5'd10, `OP_LOAD},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b110, 5'd10, `OP_LOAD},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b111, 5'd10, `OP_LOAD},
+            `INST_INVALID
+        );
+
+
+        // OP_STORE-type Instructions
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b000, 5'd1, `OP_STORE},
+            `INST_SB
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b001, 5'd1, `OP_STORE},
+            `INST_SH
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b010, 5'd1, `OP_STORE},
+            `INST_SW
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b011, 5'd1, `OP_STORE},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b100, 5'd1, `OP_STORE},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b101, 5'd1, `OP_STORE},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b110, 5'd1, `OP_STORE},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd10, 3'b111, 5'd1, `OP_STORE},
+            `INST_INVALID
+        );
+
+        // OP_BRANCH-type Instructions
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b000, 5'd1, `OP_BRANCH},
+            `INST_BEQ
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b001, 5'd1, `OP_BRANCH},
+            `INST_BNE
+        );
+
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b100, 5'd1, `OP_BRANCH},
+            `INST_BLT
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b101, 5'd1, `OP_BRANCH},
+            `INST_BGE
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b110, 5'd1, `OP_BRANCH},
+            `INST_BLTU
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b111, 5'd1, `OP_BRANCH},
+            `INST_BGEU
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b010, 5'd1, `OP_BRANCH},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b011, 5'd1, `OP_BRANCH},
+            `INST_INVALID
+        );
+
+        // U-type Instructions
+
+        test_inst_id(
+            {20'b00000000000000000001, 5'd5, `OP_LUI},
+            `INST_LUI
+        );
+
+        test_inst_id(
+            {20'b00000000000000000001, 5'd5, `OP_AUIPC},
+            `INST_AUIPC
+        );
+
+        // J-type Instructions
+
+        test_inst_id(
+            {20'b00000000000000000001, 5'd5, `OP_JAL},
+            `INST_JAL
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b000, 5'd10, `OP_JALR},
+            `INST_JALR
+        );
+
+        // OP_FENCE-type Instructions
+
+        test_inst_id(
+            {4'b0000, 4'b0011, 4'b1100, 5'd5, 5'd10, 3'b000, 5'd1, `OP_FENCE},
+            `INST_FENCE
+        );
+
+        test_inst_id(
+            {4'b0000, 4'b0011, 4'b1100, 5'd0, 3'b000, 5'd0, `OP_FENCE},
+            `INST_FENCE
+        );
+
+        // OP_SYSTEM-type Instructions
+
+        test_inst_id(
+            {12'b000000000000, 5'd0, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_ECALL
+        );
+
+        test_inst_id(
+            {12'b000000000001, 5'd0, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_EBREAK
+        );
+
+        test_inst_id(
+            {12'b000000000010, 5'd0, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000000, 5'd1, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000000, 5'd0, 3'b000, 5'd1, `OP_SYSTEM},
+            `INST_INVALID
+        );
+
+   
+        test_inst_id(
+            {12'b000000000000, 5'd0, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_ECALL
+        );
+
+        test_inst_id(
+            {12'b000000000001, 5'd0, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_EBREAK
+        );
+
+        test_inst_id(
+            {12'b000000000000, 5'd1, 3'b000, 5'd0, `OP_SYSTEM},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000001, 5'd0, 3'b001, 5'd0, `OP_SYSTEM},
+            `INST_INVALID
+        );
         $finish;
     end
 endmodule
