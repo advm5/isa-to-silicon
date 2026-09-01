@@ -9,6 +9,7 @@ module instr_decoder_tb;
     wire [2:0] funct3;
     wire [6:0] funct7;
     wire [2:0] inst_type;
+    wire [5:0] inst_id;
 
     reg failed;
 
@@ -20,7 +21,8 @@ module instr_decoder_tb;
         .opcode(opcode),
         .funct3(funct3),
         .funct7(funct7),
-        .inst_type(inst_type)
+        .inst_type(inst_type),
+        .inst_id(inst_id)
     );
 
     task test_instr_decoder;
@@ -89,11 +91,38 @@ module instr_decoder_tb;
         end
     endtask
 
+    task test_inst_id;
+
+        input [31:0] test_instruction;
+        input [5:0] expected_inst_id;
+
+        begin
+
+            instruction = test_instruction;
+
+            #1;
+
+            if(inst_id !== expected_inst_id) begin
+                $display("FAIL: instruction=%h | funct7=%b | funct3=%b | Expected inst_id %d | Decoded inst_id %d",
+                    test_instruction, test_instruction[31:25], test_instruction[14:12],
+                    expected_inst_id, inst_id);
+
+            end
+            else
+                $display("PASS");
+
+            #1;         
+        end        
+    endtask
+
     initial begin
         $dumpfile("instr_decoder.vcd");
         $dumpvars(0, instr_decoder_tb);
 
         failed = 0;
+
+    // Instruction Extraction and 
+    // Type Identification Tests
 
         test_instr_decoder(
             32'b1010101_01010_00101_110_10100_0110011,
@@ -154,6 +183,133 @@ module instr_decoder_tb;
             5'b00101, 5'b10011, 5'b11000,
             `OP_JALR, 3'b010, 7'b0100111, `I
         );
+
+    // Instruction Id Identification Tests
+
+        // OP_R-type
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b000, 5'd1, `OP_R},
+            `INST_ADD
+        );
+
+         test_inst_id(
+            {7'b0100000, 5'd10, 5'd5, 3'b000, 5'd1, `OP_R},
+            `INST_SUB
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b001, 5'd1, `OP_R},
+            `INST_SLL
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b010, 5'd1, `OP_R},
+            `INST_SLT
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b011, 5'd1, `OP_R},
+            `INST_SLTU
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b100, 5'd1, `OP_R},
+            `INST_XOR
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b101, 5'd1, `OP_R},
+            `INST_SRL
+        );
+
+        test_inst_id(
+            {7'b0100000, 5'd10, 5'd5, 3'b101, 5'd1, `OP_R},
+            `INST_SRA
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b110, 5'd1, `OP_R},
+            `INST_OR
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd10, 5'd5, 3'b111, 5'd1, `OP_R},
+            `INST_AND
+        );
+
+        test_inst_id(
+            {7'b0000001, 5'd10, 5'd5, 3'b000, 5'd1, `OP_R},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0100000, 5'd10, 5'd5, 3'b001, 5'd1, `OP_R},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {7'b0000001, 5'd10, 5'd5, 3'b101, 5'd1, `OP_R},
+            `INST_INVALID
+        );
+
+        // OP_I-type
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b000, 5'd10, `OP_I},
+            `INST_ADDI
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'd5, 5'd5, 3'b001, 5'd10, `OP_I},
+            `INST_SLLI
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b010, 5'd10, `OP_I},
+            `INST_SLTI
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b011, 5'd10, `OP_I},
+            `INST_SLTIU
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b100, 5'd10, `OP_I},
+            `INST_XORI
+        );
+
+        test_inst_id(
+            {7'b0000000, 5'b00101, 5'd5, 3'b101, 5'd10, `OP_I},
+            `INST_SRLI
+        );
+
+        test_inst_id(
+            {7'b0100000, 5'b00101, 5'd5, 3'b101, 5'd10, `OP_I},
+            `INST_SRAI
+        );
+
+        test_inst_id(
+            {7'b0010000, 5'b00101, 5'd5, 3'b101, 5'd10, `OP_I},
+            `INST_INVALID
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b110, 5'd10, `OP_I},
+            `INST_ORI
+        );
+
+        test_inst_id(
+            {12'b000000000101, 5'd5, 3'b111, 5'd10, `OP_I},
+            `INST_ANDI
+        );
+
+        test_inst_id(
+            {7'b0010000, 5'b00101, 5'd5, 3'b001, 5'd10, `OP_I},
+            `INST_INVALID
+        );
+
 
         $finish;
     end
