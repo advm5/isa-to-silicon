@@ -1,17 +1,18 @@
 module datapath(
     input clk,
     input [31:0] instruction,
-    input mem_read, mem_write,
-    input write_en, alu_a_sel, alu_b_sel,
-    input [1:0] write_back_sel,
-    input [1:0] pc_sel,
-    input branch_en,
-    input [2:0] branch_cntrl,
-
-    input [3:0] alu_cntrl,
     output [31:0] alu_result
 );
 
+    wire mem_read, mem_write;
+    wire write_en, alu_a_sel, alu_b_sel;
+    wire [1:0] write_back_sel;
+    wire [1:0] pc_sel;
+
+    wire branch_en;
+    wire [2:0] branch_cntrl;
+
+    wire [3:0] alu_cntrl;
     wire [31:0] alu_a, alu_b;
     reg [31:0] write_back;
 
@@ -54,6 +55,20 @@ module datapath(
         .instruction(instruction),
         .inst_type(inst_type),
         .immediate(immediate)
+    );
+
+    control_unit control_unit_unit(
+        .inst_id(inst_id),
+        .mem_read(mem_read),
+        .mem_write(mem_write),
+        .write_en(write_en),
+        .alu_a_sel(alu_a_sel),
+        .alu_b_sel(alu_b_sel),
+        .write_back_sel(write_back_sel),
+        .pc_sel(pc_sel),
+        .branch_en(branch_en),
+        .branch_cntrl(branch_cntrl),
+        .alu_cntrl(alu_cntrl)
     );
     
     regfile regfile_unit(

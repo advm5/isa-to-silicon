@@ -1,5 +1,5 @@
 $date
-	Sat Aug 29 09:49:48 2026
+	Sat Sep  5 08:13:25 2026
 $end
 $version
 	Icarus Verilog
@@ -9,46 +9,109 @@ $timescale
 $end
 $scope module datapath_tb $end
 $var wire 32 ! alu_result [31:0] $end
-$var reg 4 " alu_cntrl [3:0] $end
-$var reg 1 # clk $end
-$var reg 5 $ rd [4:0] $end
-$var reg 5 % rs1 [4:0] $end
-$var reg 5 & rs2 [4:0] $end
-$var reg 1 ' write_en $end
+$var reg 1 " clk $end
+$var reg 32 # instruction [31:0] $end
 $scope module uut $end
-$var wire 4 ( alu_cntrl [3:0] $end
-$var wire 1 # clk $end
-$var wire 5 ) rd [4:0] $end
-$var wire 5 * rs1 [4:0] $end
+$var wire 1 " clk $end
+$var wire 32 $ instruction [31:0] $end
+$var wire 32 % mem_addr [31:0] $end
+$var wire 32 & mem_write_data [31:0] $end
+$var wire 32 ' pc_jalr [31:0] $end
+$var wire 1 ( take_branch $end
+$var wire 1 ) write_en $end
+$var wire 2 * write_back_sel [1:0] $end
 $var wire 5 + rs2 [4:0] $end
-$var wire 1 ' write_en $end
-$var wire 32 , read_data2 [31:0] $end
-$var wire 32 - read_data1 [31:0] $end
-$var wire 32 . alu_result [31:0] $end
+$var wire 5 , rs1 [4:0] $end
+$var wire 32 - read_data2 [31:0] $end
+$var wire 32 . read_data1 [31:0] $end
+$var wire 5 / rd [4:0] $end
+$var wire 2 0 pc_sel [1:0] $end
+$var wire 32 1 pc_plus_imm [31:0] $end
+$var wire 32 2 pc_plus_4 [31:0] $end
+$var wire 7 3 opcode [6:0] $end
+$var wire 1 4 mem_write $end
+$var wire 32 5 mem_read_data [31:0] $end
+$var wire 1 6 mem_read $end
+$var wire 3 7 inst_type [2:0] $end
+$var wire 6 8 inst_id [5:0] $end
+$var wire 32 9 immediate [31:0] $end
+$var wire 7 : funct7 [6:0] $end
+$var wire 3 ; funct3 [2:0] $end
+$var wire 1 < branch_taken $end
+$var wire 1 = branch_en $end
+$var wire 3 > branch_cntrl [2:0] $end
+$var wire 32 ? alu_result [31:0] $end
+$var wire 4 @ alu_cntrl [3:0] $end
+$var wire 1 A alu_b_sel $end
+$var wire 32 B alu_b [31:0] $end
+$var wire 1 C alu_a_sel $end
+$var wire 32 D alu_a [31:0] $end
+$var reg 32 E next_pc [31:0] $end
+$var reg 32 F pc [31:0] $end
+$var reg 32 G write_back [31:0] $end
 $scope module alu_unit $end
-$var wire 4 / alu_cntrl [3:0] $end
-$var wire 32 0 b [31:0] $end
-$var wire 32 1 a [31:0] $end
-$var reg 32 2 result [31:0] $end
+$var wire 32 H a [31:0] $end
+$var wire 32 I b [31:0] $end
+$var wire 4 J alu_cntrl [3:0] $end
+$var reg 32 K result [31:0] $end
+$upscope $end
+$scope module branch_compare_unit $end
+$var wire 32 L reg_data2 [31:0] $end
+$var wire 32 M reg_data1 [31:0] $end
+$var wire 3 N comp_type [2:0] $end
+$var reg 1 < branch_taken $end
+$upscope $end
+$scope module control_unit_unit $end
+$var wire 6 O inst_id [5:0] $end
+$var reg 1 C alu_a_sel $end
+$var reg 1 A alu_b_sel $end
+$var reg 4 P alu_cntrl [3:0] $end
+$var reg 3 Q branch_cntrl [2:0] $end
+$var reg 1 = branch_en $end
+$var reg 1 6 mem_read $end
+$var reg 1 4 mem_write $end
+$var reg 2 R pc_sel [1:0] $end
+$var reg 2 S write_back_sel [1:0] $end
+$var reg 1 ) write_en $end
+$upscope $end
+$scope module data_memory_unit $end
+$var wire 32 T address [31:0] $end
+$var wire 1 " clk $end
+$var wire 1 6 mem_read $end
+$var wire 1 4 mem_write $end
+$var wire 32 U write_data [31:0] $end
+$var wire 32 V read_data [31:0] $end
+$upscope $end
+$scope module decoder_unit $end
+$var wire 32 W instruction [31:0] $end
+$var wire 5 X rs2 [4:0] $end
+$var wire 5 Y rs1 [4:0] $end
+$var wire 5 Z rd [4:0] $end
+$var wire 7 [ opcode [6:0] $end
+$var wire 7 \ funct7 [6:0] $end
+$var wire 3 ] funct3 [2:0] $end
+$var reg 6 ^ inst_id [5:0] $end
+$var reg 3 _ inst_type [2:0] $end
+$upscope $end
+$scope module imm_gen_unit $end
+$var wire 3 ` inst_type [2:0] $end
+$var wire 32 a instruction [31:0] $end
+$var reg 32 b immediate [31:0] $end
 $upscope $end
 $scope module regfile_unit $end
-$var wire 1 # clk $end
-$var wire 5 3 rd [4:0] $end
-$var wire 5 4 rs1 [4:0] $end
-$var wire 5 5 rs2 [4:0] $end
-$var wire 32 6 write_data [31:0] $end
-$var wire 1 ' write_en $end
-$var wire 32 7 read_data2 [31:0] $end
-$var wire 32 8 read_data1 [31:0] $end
+$var wire 1 " clk $end
+$var wire 5 c rd [4:0] $end
+$var wire 5 d rs1 [4:0] $end
+$var wire 5 e rs2 [4:0] $end
+$var wire 32 f write_data [31:0] $end
+$var wire 1 ) write_en $end
+$var wire 32 g read_data2 [31:0] $end
+$var wire 32 h read_data1 [31:0] $end
 $upscope $end
 $upscope $end
-$scope task test_datapath $end
-$var reg 32 9 expected [31:0] $end
-$var reg 4 : test_cntrl [3:0] $end
-$var reg 5 ; test_rd [4:0] $end
-$var reg 5 < test_rs1 [4:0] $end
-$var reg 5 = test_rs2 [4:0] $end
-$var reg 1 > test_write_en $end
+$scope task test_instruction $end
+$var reg 32 i expected_alu [31:0] $end
+$var reg 32 j test_instruction [31:0] $end
 $upscope $end
 $upscope $end
 $enddefinitions $end
@@ -57,98 +120,194 @@ $dumpall
 $end
 #0
 $dumpvars
-0>
-b110 =
-b0 <
-b111 ;
+b11000101000001110110011 j
+b11110 i
+b1010 h
+b10100 g
+b11110 f
+b110 e
+b101 d
+b111 c
+b0 b
+b11000101000001110110011 a
+b0 `
+b0 _
+b0 ^
+b0 ]
+b0 \
+b110011 [
+b111 Z
+b101 Y
+b110 X
+b11000101000001110110011 W
+b0 V
+b10100 U
+b11110 T
+b0 S
+b0 R
+b0 Q
+b0 P
+b0 O
+b0 N
+b1010 M
+b10100 L
+b11110 K
+b0 J
+b10100 I
+b1010 H
+b11110 G
+bx F
+bx E
+b1010 D
+0C
+b10100 B
+0A
+b0 @
+b11110 ?
+b0 >
+0=
+0<
+b0 ;
 b0 :
-b10100 9
+b0 9
 b0 8
-b10100 7
-b10100 6
-b110 5
-b0 4
-b111 3
-b10100 2
-b0 1
-b10100 0
-b0 /
-b10100 .
-b0 -
-b10100 ,
+b0 7
+06
+b0 5
+04
+b110011 3
+bx 2
+bx 1
+b0 0
+b111 /
+b1010 .
+b10100 -
+b101 ,
 b110 +
 b0 *
-b111 )
-b0 (
-0'
-b110 &
-b0 %
-b111 $
-0#
-b0 "
-b10100 !
+1)
+0(
+b11110 '
+b10100 &
+b11110 %
+b11000101000001110110011 $
+b11000101000001110110011 #
+0"
+b11110 !
 $end
 #1
-b1010 !
-b1010 .
-b1010 2
-b1010 6
-b0 ,
-b0 0
-b0 7
+b1111 G
+b1111 f
+b1110 '
+b1111 %
+b1111 T
+b1111 !
+b1111 ?
+b1111 K
+b101 B
+b101 I
+1<
+b101 9
+b101 b
+1A
+1)
+b1010 &
+b1010 U
 b1010 -
-b1010 1
+b1010 L
+b1010 g
+b1 7
+b1 _
+b1 `
 b1010 8
-b0 &
-b0 +
-b0 5
-b101 %
-b101 *
-b101 4
-b1010 9
-b0 =
-b101 <
+b1010 O
+b1010 ^
+b101 +
+b101 X
+b101 e
+b10011 3
+b10011 [
+b10100101000001110010011 #
+b10100101000001110010011 $
+b10100101000001110010011 W
+b10100101000001110010011 a
+b1111 i
+b10100101000001110010011 j
 #2
-b11110 !
-b11110 .
-b11110 2
-b11110 6
-b10100 ,
-b10100 0
-b10100 7
-1'
-b0 $
-b0 )
-b0 3
-b110 &
+b1 G
+b1 f
+b0 '
+0<
+b1 %
+b1 T
+b1 !
+b1 ?
+b1 K
+b1000 @
+b1000 J
+b1000 P
+0A
+1)
+b10100 &
+b10100 U
+b10100 -
+b10100 L
+b10100 g
+b0 7
+b0 _
+b0 `
+b10100 B
+b10100 I
+b11 8
+b11 O
+b11 ^
+b1000 /
+b1000 Z
+b1000 c
 b110 +
-b110 5
-b11110 9
-1>
-b0 ;
-b110 =
+b110 X
+b110 e
+b110011 3
+b110011 [
+b10 ;
+b10 ]
+b0 9
+b0 b
+b11000101010010000110011 #
+b11000101010010000110011 $
+b11000101010010000110011 W
+b11000101010010000110011 a
+b1 i
+b11000101010010000110011 j
 #3
-0'
-b111 $
-b111 )
-b111 3
+b11110 G
+b11110 f
+b11110 '
+b11110 %
+b11110 T
+b11110 !
+b11110 ?
+b11110 K
+1)
+b0 @
+b0 J
+b0 P
+b0 8
+b0 O
+b0 ^
+b111 /
+b111 Z
+b111 c
+b0 ;
+b0 ]
+b11000101000001110110011 #
+b11000101000001110110011 $
+b11000101000001110110011 W
+b11000101000001110110011 a
 #5
-1'
-1#
+1"
 #10
-0#
+0"
 #15
-1#
+1"
 #16
-0'
-#20
-0#
-#25
-1#
-#27
-1'
-#30
-0#
-#35
-1#
-#36
