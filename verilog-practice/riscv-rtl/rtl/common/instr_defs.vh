@@ -73,3 +73,8 @@
 `define INST_EBREAK 6'b100111
 
 `define INST_INVALID 6'b111111
+
+// Memory access sizes
+`define MEM_BYTE 2'b00
+`define MEM_HALF 2'b01
+`define MEM_WORD 2'b10

@@ -5,6 +5,9 @@
 module control_unit(
     input [5:0] inst_id,
 
+    output reg [1:0] mem_size,
+    output reg mem_unsigned,
+
     output reg mem_read,
     output reg mem_write,
     output reg write_en,
@@ -15,13 +18,14 @@ module control_unit(
     output reg [1:0] write_back_sel,
     output reg [1:0] pc_sel,
 
-    output reg branch_en,
     output reg [2:0] branch_cntrl,
 
     output reg [3:0] alu_cntrl
 );
 
     always @(*) begin
+        mem_size = `MEM_WORD;
+        mem_unsigned = 1'b0;
         mem_read       = 1'b0;
         mem_write      = 1'b0;
         write_en       = 1'b0;
@@ -29,7 +33,6 @@ module control_unit(
         alu_b_sel      = 1'b0;
         write_back_sel = 2'b00;
         pc_sel         = 2'b00;
-        branch_en      = 1'b0;
         branch_cntrl   = 3'b000;
 
         case (inst_id)
@@ -60,57 +63,96 @@ module control_unit(
                 write_en  = 1'b1;
             end
 
-            `INST_LB,
-            `INST_LH,
-            `INST_LW,
-            `INST_LBU,
-            `INST_LHU: begin
+            `INST_LB: begin
                 alu_b_sel      = 1'b1;
                 mem_read       = 1'b1;
+                mem_size       = `MEM_BYTE;
+                mem_unsigned   = 1'b0;
                 write_back_sel = 2'b01;
                 write_en       = 1'b1;
             end
 
-            `INST_SB,
-            `INST_SH,
+            `INST_LBU: begin
+                alu_b_sel      = 1'b1;
+                mem_read       = 1'b1;
+                mem_size       = `MEM_BYTE;
+                mem_unsigned   = 1'b1;
+                write_back_sel = 2'b01;
+                write_en       = 1'b1;
+            end
+
+            `INST_LH: begin
+                alu_b_sel      = 1'b1;
+                mem_read       = 1'b1;
+                mem_size       = `MEM_HALF;
+                mem_unsigned   = 1'b0;
+                write_back_sel = 2'b01;
+                write_en       = 1'b1;
+            end
+
+            `INST_LHU: begin
+                alu_b_sel      = 1'b1;
+                mem_read       = 1'b1;
+                mem_size       = `MEM_HALF;
+                mem_unsigned   = 1'b1;
+                write_back_sel = 2'b01;
+                write_en       = 1'b1;
+            end
+
+            `INST_LW: begin
+                alu_b_sel      = 1'b1;
+                mem_read       = 1'b1;
+                mem_size       = `MEM_WORD;
+                mem_unsigned   = 1'b0;
+                write_back_sel = 2'b01;
+                write_en       = 1'b1;
+            end
+
+            `INST_SB: begin
+                alu_b_sel  = 1'b1;
+                mem_write  = 1'b1;
+                mem_size   = `MEM_BYTE;
+            end
+
+            `INST_SH: begin
+                alu_b_sel  = 1'b1;
+                mem_write  = 1'b1;
+                mem_size   = `MEM_HALF;
+            end
+
             `INST_SW: begin
-                alu_b_sel = 1'b1;
-                mem_write = 1'b1;
+                alu_b_sel  = 1'b1;
+                mem_write  = 1'b1;
+                mem_size   = `MEM_WORD;
             end
 
             `INST_BEQ: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BEQ;
             end
 
             `INST_BNE: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BNE;
             end
 
             `INST_BLT: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BLT;
             end
 
             `INST_BGE: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BGE;
             end
 
             `INST_BLTU: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BLTU;
             end
 
             `INST_BGEU: begin
                 pc_sel       = 2'b01;
-                branch_en    = 1'b1;
                 branch_cntrl = `BGEU;
             end
 
@@ -126,7 +168,7 @@ module control_unit(
             end
 
             `INST_JAL: begin
-                pc_sel         = 2'b01;
+                pc_sel         = 2'b11;
                 write_back_sel = 2'b10;
                 write_en       = 1'b1;
             end

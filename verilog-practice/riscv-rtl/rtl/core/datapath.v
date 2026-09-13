@@ -1,15 +1,17 @@
 module datapath(
     input clk,
-    input [31:0] instruction,
+    input reset,
     output [31:0] alu_result
 );
+
+    wire [1:0] mem_size;
+    wire mem_unsigned;
 
     wire mem_read, mem_write;
     wire write_en, alu_a_sel, alu_b_sel;
     wire [1:0] write_back_sel;
     wire [1:0] pc_sel;
 
-    wire branch_en;
     wire [2:0] branch_cntrl;
 
     wire [3:0] alu_cntrl;
@@ -29,11 +31,16 @@ module datapath(
     wire [31:0] immediate;
 
     wire branch_taken;
-    wire take_branch;
-
+    wire [31:0] instruction;
     reg [31:0] pc;
     wire [31:0] pc_plus_4, pc_plus_imm, pc_jalr;
     reg [31:0] next_pc;
+    parameter REST_PC = 32'h00000000;
+
+    instruction_memory instruction_memory_unit(
+        .address(pc),
+        .instruction(instruction)
+    );
 
     instr_decoder decoder_unit(
         .instruction(instruction),
@@ -59,6 +66,8 @@ module datapath(
 
     control_unit control_unit_unit(
         .inst_id(inst_id),
+        .mem_size(mem_size),
+        .mem_unsigned(mem_unsigned),
         .mem_read(mem_read),
         .mem_write(mem_write),
         .write_en(write_en),
@@ -66,7 +75,6 @@ module datapath(
         .alu_b_sel(alu_b_sel),
         .write_back_sel(write_back_sel),
         .pc_sel(pc_sel),
-        .branch_en(branch_en),
         .branch_cntrl(branch_cntrl),
         .alu_cntrl(alu_cntrl)
     );
@@ -89,10 +97,11 @@ module datapath(
         .result(alu_result)
     );
 
-
     data_memory data_memory_unit(
         .clk(clk),
         .address(mem_addr),
+        .mem_size(mem_size),
+        .mem_unsigned(mem_unsigned),
         .write_data(mem_write_data),
         .mem_read(mem_read),
         .mem_write(mem_write),
@@ -123,7 +132,6 @@ module datapath(
         endcase
     end
 
-    assign take_branch = branch_taken && branch_en;
 
     assign pc_plus_4 = pc + 32'd4;
     assign pc_plus_imm = pc + immediate;
@@ -133,21 +141,22 @@ module datapath(
         case (pc_sel)
             2'b00: next_pc = pc_plus_4;
 
-            2'b01: begin
-                if (branch_en)
-                    next_pc = take_branch ? pc_plus_imm : pc_plus_4;
-                else
-                    next_pc = pc_plus_imm;
-            end
+            2'b01: next_pc = branch_taken ? pc_plus_imm : 
+                            pc_plus_4;
 
             2'b10: next_pc = pc_jalr;
+
+            2'b11: next_pc = pc_plus_imm;
 
             default: next_pc = pc_plus_4;
             
         endcase
     end
     always@(posedge clk) begin
-        pc <= next_pc;
+        if (reset)
+            pc <= REST_PC;
+        else
+            pc <= next_pc;
     end
 
 
