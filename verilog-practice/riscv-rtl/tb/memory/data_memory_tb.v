@@ -141,6 +141,125 @@ module data_memory_tb;
 
         mem_read = 0;
 
+                // Misaligned accesses
+        // The current byte-addressable memory implementation
+        // permits misaligned loads and stores.
+
+        // Store individual bytes at addresses 16-20.
+        mem_read = 0;
+        mem_write = 1;
+        mem_size = `MEM_BYTE;
+
+        address = 32'd16;
+        write_data = 32'h00000011;
+        @(posedge clk);
+        #1;
+
+        address = 32'd17;
+        write_data = 32'h00000022;
+        @(posedge clk);
+        #1;
+
+        address = 32'd18;
+        write_data = 32'h00000033;
+        @(posedge clk);
+        #1;
+
+        address = 32'd19;
+        write_data = 32'h00000044;
+        @(posedge clk);
+        #1;
+
+        address = 32'd20;
+        write_data = 32'h00000055;
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 1;
+
+        // Misaligned LW at address 17.
+        // Reads bytes 17,18,19,20 -> 55 44 33 22.
+        address = 32'd17;
+        mem_size = `MEM_WORD;
+
+        check_read(32'h55443322);
+
+        // Misaligned LH at address 17.
+        // Reads bytes 17,18 -> 33 22.
+        address = 32'd17;
+        mem_size = `MEM_HALF;
+
+        check_read(32'h00003322);
+
+        // Misaligned SH at address 17.
+        mem_read = 0;
+        mem_write = 1;
+        address = 32'd17;
+        write_data = 32'h0000AABB;
+        mem_size = `MEM_HALF;
+
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 1;
+
+        check_read(32'h0000AABB);
+
+                // Memory boundary coverage
+        // Valid byte-address range: 0x00000000 - 0x00000FFF
+
+        // LW at the last valid word-aligned address: 0xFFC
+        mem_read = 0;
+        mem_write = 1;
+        mem_size = `MEM_WORD;
+        address = 32'h00000FFC;
+        write_data = 32'h11223344;
+
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 0;
+
+        check_read(32'h11223344);
+
+        // SH at the last valid halfword-aligned address: 0xFFE
+        mem_read = 0;
+        mem_write = 1;
+        mem_size = `MEM_HALF;
+        address = 32'h00000FFE;
+        write_data = 32'hAABBCCDD;
+
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 1;
+
+        check_read(32'h0000CCDD);
+
+        // LB at the final byte address: 0xFFF
+        mem_read = 0;
+        mem_write = 1;
+        mem_size = `MEM_BYTE;
+        address = 32'h00000FFF;
+        write_data = 32'h0000007E;
+
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 1;
+
+        check_read(32'h0000007E);
+
         $finish;
 
     end

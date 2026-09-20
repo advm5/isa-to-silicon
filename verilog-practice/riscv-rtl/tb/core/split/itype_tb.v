@@ -53,6 +53,7 @@ initial begin
     write_instr(32'd288,
         make_i(12'h403, 5'd3, 3'b101, 5'd13));
 
+
     uut.pc = 32'd256;
 
     @(posedge clk);
@@ -91,6 +92,26 @@ initial begin
     #1;
     check_reg(13, 32'hF0000000);
 
+    @(posedge clk);
+    #1;
+
+    // ADDI x0, x0, 123
+    write_instr(32'd292,
+        make_i(12'd123, 5'd0, 3'b000, 5'd0));
+
+    // ADDI x16, x0, 5
+    write_instr(32'd296,
+        make_i(12'd5, 5'd0, 3'b000, 5'd16));
+
+    uut.pc = 32'd292;
+
+    @(posedge clk);
+    #1;
+
+    @(posedge clk);
+    #1;
+
+    check_reg(16, 32'd5);   
     $display("I-TYPE TEST COMPLETE");
     $finish;
 end

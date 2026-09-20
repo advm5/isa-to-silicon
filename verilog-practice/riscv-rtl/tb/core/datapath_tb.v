@@ -37,6 +37,11 @@ initial begin
     @(posedge clk);
     #1;
 
+    if (uut.pc === 32'd0)
+        $display("PASS: Reset sets PC to 0");
+    else
+        $display("FAIL: Reset sets PC to 0 | PC = %h", uut.pc);
+
     reset = 1'b0;
 
     #1;
