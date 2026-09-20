@@ -260,6 +260,23 @@ module data_memory_tb;
 
         check_read(32'h0000007E);
 
+        // SB at the final byte address: 0xFFF
+        mem_read = 0;
+        mem_write = 1;
+        mem_size = `MEM_BYTE;
+        address = 32'h00000FFF;
+        write_data = 32'h000000A5;
+
+        @(posedge clk);
+        #1;
+
+        mem_write = 0;
+        mem_read = 1;
+        mem_unsigned = 1;
+
+        check_read(32'h000000A5);
+
+
         $finish;
 
     end
