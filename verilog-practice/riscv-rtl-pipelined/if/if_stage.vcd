@@ -1,0 +1,145 @@
+$date
+	Mon Nov 16 11:56:05 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module if_stage_tb $end
+$var wire 32 ! pc_plus_4 [31:0] $end
+$var wire 32 " pc [31:0] $end
+$var wire 32 # instruction [31:0] $end
+$var reg 1 $ clk $end
+$var reg 32 % redirect_addr [31:0] $end
+$var reg 1 & redirect_enable $end
+$var reg 1 ' reset $end
+$scope module uut $end
+$var wire 1 $ clk $end
+$var wire 32 ( redirect_addr [31:0] $end
+$var wire 1 & redirect_enable $end
+$var wire 1 ' reset $end
+$var wire 32 ) pc_plus_4 [31:0] $end
+$var wire 32 * instruction [31:0] $end
+$var parameter 32 + REST_PC $end
+$var reg 32 , next_pc [31:0] $end
+$var reg 32 - pc [31:0] $end
+$scope module instruction_memory_unit $end
+$var wire 32 . address [31:0] $end
+$var wire 32 / instruction [31:0] $end
+$upscope $end
+$upscope $end
+$scope task check_if_stage $end
+$var reg 32 0 expected_instruction [31:0] $end
+$var reg 32 1 expected_pc [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 +
+$end
+#0
+$dumpvars
+bx 1
+bx 0
+bx /
+bx .
+bx -
+bx ,
+bx *
+bx )
+b0 (
+1'
+0&
+b0 %
+0$
+bx #
+bx "
+bx !
+$end
+#5
+b100 ,
+b10100000000000010010011 #
+b10100000000000010010011 *
+b10100000000000010010011 /
+b100 !
+b100 )
+b0 "
+b0 -
+b0 .
+1$
+#6
+b10100000000000010010011 0
+b0 1
+#10
+0'
+0$
+#15
+b1000 ,
+b101000000000000100010011 #
+b101000000000000100010011 *
+b101000000000000100010011 /
+b1000 !
+b1000 )
+b100 "
+b100 -
+b100 .
+1$
+#16
+b101000000000000100010011 0
+b100 1
+#20
+0$
+#25
+b1100 ,
+b1000001000000110110011 #
+b1000001000000110110011 *
+b1000001000000110110011 /
+b1100 !
+b1100 )
+b1000 "
+b1000 -
+b1000 .
+1$
+#26
+b1000001000000110110011 0
+b1000 1
+#30
+b10000 ,
+b10000 %
+b10000 (
+1&
+0$
+#35
+b11100000000000110010011 #
+b11100000000000110010011 *
+b11100000000000110010011 /
+b10100 !
+b10100 )
+b10000 "
+b10000 -
+b10000 .
+1$
+#36
+b11100000000000110010011 0
+b10000 1
+#40
+b10100 ,
+0&
+0$
+#45
+b11000 ,
+b101100000000001000010011 #
+b101100000000001000010011 *
+b101100000000001000010011 /
+b11000 !
+b11000 )
+b10100 "
+b10100 -
+b10100 .
+1$
+#46
+b101100000000001000010011 0
+b10100 1

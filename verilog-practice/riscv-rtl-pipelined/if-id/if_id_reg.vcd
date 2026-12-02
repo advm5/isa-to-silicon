@@ -1,0 +1,204 @@
+$date
+	Mon Nov  9 09:13:04 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module if_id_reg_tb $end
+$var wire 32 ! pc_plus_4_out [31:0] $end
+$var wire 32 " pc_out [31:0] $end
+$var wire 32 # instruction_out [31:0] $end
+$var reg 1 $ clk $end
+$var reg 1 % enable $end
+$var reg 1 & flush $end
+$var reg 32 ' instruction_in [31:0] $end
+$var reg 32 ( pc_in [31:0] $end
+$var reg 32 ) pc_plus_4_in [31:0] $end
+$var reg 1 * reset $end
+$scope module uut $end
+$var wire 1 $ clk $end
+$var wire 1 % enable $end
+$var wire 1 & flush $end
+$var wire 32 + instruction_in [31:0] $end
+$var wire 32 , pc_in [31:0] $end
+$var wire 32 - pc_plus_4_in [31:0] $end
+$var wire 1 * reset $end
+$var parameter 32 . NOP $end
+$var reg 32 / instruction_out [31:0] $end
+$var reg 32 0 pc_out [31:0] $end
+$var reg 32 1 pc_plus_4_out [31:0] $end
+$upscope $end
+$scope task test_if_id_reg $end
+$var reg 32 2 expected_instruction_out [31:0] $end
+$var reg 32 3 expected_pc [31:0] $end
+$var reg 32 4 expected_pc_plus_4_out [31:0] $end
+$var reg 1 5 test_enable $end
+$var reg 1 6 test_flush $end
+$var reg 32 7 test_instruction_in [31:0] $end
+$var reg 32 8 test_pc_in [31:0] $end
+$var reg 32 9 test_pc_plus_4_in [31:0] $end
+$var reg 1 : test_reset $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10011 .
+$end
+#0
+$dumpvars
+1:
+b1000000000100 9
+b1000000000000 8
+b10100000000000010010011 7
+06
+05
+b0 4
+b0 3
+b10011 2
+bx 1
+bx 0
+bx /
+b0 -
+b0 ,
+b0 +
+0*
+b0 )
+b0 (
+b0 '
+0&
+0%
+0$
+bx #
+bx "
+bx !
+$end
+#5
+1$
+#10
+b10100000000000010010011 '
+b10100000000000010010011 +
+b1000000000100 )
+b1000000000100 -
+b1000000000000 (
+b1000000000000 ,
+1*
+0$
+#15
+b10011 #
+b10011 /
+b0 !
+b0 1
+b0 "
+b0 0
+1$
+#16
+b10100000000000010010011 2
+b1000000000100 4
+b1000000000000 3
+15
+0:
+#20
+1%
+0*
+0$
+#25
+b10100000000000010010011 #
+b10100000000000010010011 /
+b1000000000100 !
+b1000000000100 1
+b1000000000000 "
+b1000000000000 0
+1$
+#26
+b1010000000000000100010011 7
+b10000000000100 9
+b10000000000000 8
+05
+#30
+b1010000000000000100010011 '
+b1010000000000000100010011 +
+b10000000000100 )
+b10000000000100 -
+b10000000000000 (
+b10000000000000 ,
+0%
+0$
+#35
+1$
+#36
+b10011 2
+b0 4
+b0 3
+16
+#40
+1&
+0$
+#45
+b0 !
+b0 1
+b0 "
+b0 0
+b10011 #
+b10011 /
+1$
+#46
+b1010000000000000100010011 2
+b10000000000100 4
+b10000000000000 3
+06
+15
+#50
+0&
+1%
+0$
+#55
+b1010000000000000100010011 #
+b1010000000000000100010011 /
+b10000000000100 !
+b10000000000100 1
+b10000000000000 "
+b10000000000000 0
+1$
+#56
+b10011 2
+b0 4
+b0 3
+b1000001000000110110011 7
+b11000000000100 9
+b11000000000000 8
+16
+#60
+b1000001000000110110011 '
+b1000001000000110110011 +
+b11000000000100 )
+b11000000000100 -
+b11000000000000 (
+b11000000000000 ,
+1&
+0$
+#65
+b0 !
+b0 1
+b0 "
+b0 0
+b10011 #
+b10011 /
+1$
+#66
+b100000000000100 9
+b100000000000000 8
+1:
+#70
+b100000000000100 )
+b100000000000100 -
+b100000000000000 (
+b100000000000000 ,
+1*
+0$
+#75
+1$
+#76
