@@ -14,6 +14,9 @@ module id_ex_reg (
     input [31:0] rs1_data_in,
     input [31:0] rs2_data_in,
 
+    input rs1_used_in,
+    input rs2_used_in,
+
     input [31:0] immediate_in,
 
     input [1:0] mem_size_in,
@@ -27,8 +30,6 @@ module id_ex_reg (
     input alu_b_sel_in,
     input [3:0] alu_cntrl_in,
 
-    input [1:0] pc_sel_in,
-    input [2:0] branch_cntrl_in,
 
     input [1:0] write_back_sel_in,
 
@@ -42,6 +43,9 @@ module id_ex_reg (
     output reg [31:0] rs1_data_out,
     output reg [31:0] rs2_data_out,
 
+    input rs1_used_in,
+    input rs2_used_in,
+
     output reg [31:0] immediate_out,
 
     output reg [1:0] mem_size_out,
@@ -54,9 +58,6 @@ module id_ex_reg (
     output reg alu_a_sel_out,
     output reg alu_b_sel_out,
     output reg [3:0] alu_cntrl_out,
-
-    output reg [1:0] pc_sel_out,
-    output reg [2:0] branch_cntrl_out,
 
     output reg [1:0] write_back_sel_out
 );
@@ -73,6 +74,9 @@ module id_ex_reg (
             rs1_data_out       <= 32'b0;
             rs2_data_out       <= 32'b0;
 
+            rs1_used_out <= 1'b0;
+            rs2_used_out <= 1'b0;
+
             immediate_out      <= 32'b0;
 
             mem_size_out       <= 2'b0;
@@ -85,9 +89,6 @@ module id_ex_reg (
             alu_a_sel_out      <= 1'b0;
             alu_b_sel_out      <= 1'b0;
             alu_cntrl_out      <= 4'b0;
-
-            pc_sel_out         <= 2'b0;
-            branch_cntrl_out   <= 3'b0;
 
             write_back_sel_out <= 2'b0;
         end
@@ -103,6 +104,9 @@ module id_ex_reg (
             rs1_data_out       <= rs1_data_in;
             rs2_data_out       <= rs2_data_in;
 
+            rs1_used_out <= rs1_used_in;
+            rs2_used_out <= rs2_used_in;
+
             immediate_out      <= immediate_in;
 
             mem_size_out       <= mem_size_in;
@@ -115,9 +119,6 @@ module id_ex_reg (
             alu_a_sel_out      <= alu_a_sel_in;
             alu_b_sel_out      <= alu_b_sel_in;
             alu_cntrl_out      <= alu_cntrl_in;
-
-            pc_sel_out         <= pc_sel_in;
-            branch_cntrl_out   <= branch_cntrl_in;
 
             write_back_sel_out <= write_back_sel_in;
         end
