@@ -1,6 +1,7 @@
 module if_stage(
     input clk,
     input reset,
+    input enable,
     input [31:0] redirect_addr,
     input redirect_enable,
     output [31:0] instruction,
@@ -27,7 +28,7 @@ module if_stage(
     always @(posedge clk) begin
         if (reset)
             pc <= REST_PC;
-        else
+        else if (enable)
             pc <= next_pc;
     end
 

@@ -43,8 +43,8 @@ module id_ex_reg (
     output reg [31:0] rs1_data_out,
     output reg [31:0] rs2_data_out,
 
-    input rs1_used_in,
-    input rs2_used_in,
+    output reg rs1_used_out,
+    output reg rs2_used_out,
 
     output reg [31:0] immediate_out,
 
@@ -74,8 +74,8 @@ module id_ex_reg (
             rs1_data_out       <= 32'b0;
             rs2_data_out       <= 32'b0;
 
-            rs1_used_out <= 1'b0;
-            rs2_used_out <= 1'b0;
+            rs1_used_out       <= 1'b0;
+            rs2_used_out       <= 1'b0;
 
             immediate_out      <= 32'b0;
 
@@ -104,8 +104,8 @@ module id_ex_reg (
             rs1_data_out       <= rs1_data_in;
             rs2_data_out       <= rs2_data_in;
 
-            rs1_used_out <= rs1_used_in;
-            rs2_used_out <= rs2_used_in;
+            rs1_used_out       <= rs1_used_in;
+            rs2_used_out       <= rs2_used_in;
 
             immediate_out      <= immediate_in;
 

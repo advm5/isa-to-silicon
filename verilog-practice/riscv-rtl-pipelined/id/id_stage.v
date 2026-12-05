@@ -1,3 +1,4 @@
+`include "instr_defs.vh"
 
 module id_stage (
     input [31:0] instruction,
@@ -5,6 +6,9 @@ module id_stage (
     output [4:0] rd,
     output [4:0] rs1,
     output [4:0] rs2,
+
+    output reg rs1_used,
+    output reg rs2_used,
 
     output [31:0] immediate,
     output [5:0] inst_id,
@@ -59,5 +63,43 @@ module id_stage (
         .branch_cntrl(branch_cntrl),
         .alu_cntrl(alu_cntrl)
     );
+
+    always @(*) begin
+
+        rs1_used = 1'b0;
+        rs2_used = 1'b0;
+
+        case (opcode)
+
+            // R-type
+            `OP_R: begin
+                rs1_used = 1'b1;
+                rs2_used = 1'b1;
+            end
+
+            // I-type arithmetic, loads and JALR
+            `OP_I,
+            `OP_LOAD,
+            `OP_JALR: begin
+                rs1_used = 1'b1;
+            end
+
+            // Stores and branches
+            `OP_STORE,
+            `OP_BRANCH: begin
+                rs1_used = 1'b1;
+                rs2_used = 1'b1;
+            end
+
+            // LUI, AUIPC, JAL, FENCE, SYSTEM
+            default: begin
+                rs1_used = 1'b0;
+                rs2_used = 1'b0;
+            end
+
+        endcase
+
+    end
+        
 
 endmodule
