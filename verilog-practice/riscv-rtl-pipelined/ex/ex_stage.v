@@ -14,12 +14,13 @@ module ex_stage (
     input [1:0] forward_ex_a,
     input [1:0] forward_ex_b,
 
-    output [31:0] alu_result
+    output [31:0] alu_result,
+    output [31:0] rs2_forwarded_ex
 );
 
 wire [31:0] alu_a, alu_b;
 
-
+assign rs2_forwarded_ex = rs2_forwarded;
 assign alu_a = alu_a_sel ? pc        : rs1_forwarded;
 assign alu_b = alu_b_sel ? immediate  : rs2_forwarded;
 
