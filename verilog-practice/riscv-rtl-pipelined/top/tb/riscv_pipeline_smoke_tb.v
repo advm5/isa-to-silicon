@@ -1,4 +1,4 @@
-module riscv_pipeline_tb;
+module riscv_pipeline_smoke_tb;
 
     reg clk;
     reg reset;
@@ -78,8 +78,6 @@ module riscv_pipeline_tb;
         if (dut.regfile_unit.registers[14] !== 32'd42) $display("FAIL: x14");
 
         $display("Register checks completed.");
-        $finish;
-
         $finish;
     end
 
