@@ -11,9 +11,7 @@ module riscv_pipeline (
     wire [31:0] if_pc;
     wire [31:0] if_pc_plus_4;
 
-    // Temporary control signals.
-    // These will be replaced during integration.
-    wire if_enable = !stall_if;;
+    wire if_enable = !stall_if;
     reg [31:0] redirect_addr;
     reg redirect_enable;
 
@@ -37,8 +35,7 @@ module riscv_pipeline (
     wire [31:0] id_pc;
     wire [31:0] id_pc_plus_4;
 
-    // Temporary control signals.
-    wire if_id_enable = !stall_id;;
+    wire if_id_enable = !stall_id;
     wire if_id_flush = redirect_enable && if_enable;
 
     if_id_reg if_id_reg_unit (
@@ -260,7 +257,6 @@ module riscv_pipeline (
         .alu_b_sel(ex_alu_b_sel),
         .alu_cntrl(ex_alu_cntrl),
 
-        // Forwarding temporarily disabled
         .ex_mem_alu_result(mem_alu_result),
         .mem_wb_writeback_data(writeback_data),
         .forward_ex_a(forward_ex_a),
@@ -282,13 +278,18 @@ module riscv_pipeline (
     wire mem_mem_unsigned, mem_mem_read, mem_mem_write;
     wire mem_reg_write;
 
+    wire [31:0] ex_result_final =
+    (ex_write_back_sel == 2'b11) ? ex_immediate :    // LUI
+    (ex_write_back_sel == 2'b10) ? ex_pc_plus_4 :    // JAL / JALR link
+    ex_alu_result;        
+
     ex_mem_reg ex_mem_reg_unit (
         .clk(clk),
         .reset(reset),
         .enable(1'b1),
 
         .pc_plus_4_in(ex_pc_plus_4),
-        .alu_result_in(ex_alu_result),
+        .alu_result_in(ex_result_final),
         .rs2_data_in(ex_forwarded_rs2),
         .immediate_in(ex_immediate),
         .rd_in(ex_rd),
